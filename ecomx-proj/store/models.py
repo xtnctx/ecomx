@@ -36,8 +36,25 @@ class Product(models.Model):
         return self.name
 
 class Order(models.Model):
+    PAYMENT_STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('paid', 'Paid'),
+        ('failed', 'Failed'),
+    ]
+
+    PAYMENT_METHOD_CHOICES = [
+        ('card', 'Credit/Debit Card'),
+        ('cod', 'Cash on Delivery'),
+        ('paypal', 'PayPal'),
+    ]
+
     created_at = models.DateTimeField(auto_now_add=True)
     completed = models.BooleanField(default=False)
+    total = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    payment_status = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default='pending')
+    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHOD_CHOICES, default='cod')
+    shipping_address = models.TextField(blank=True)
+    tracking_number = models.CharField(max_length=100, blank=True)
 
     def __str__(self):
         return f"Order #{self.id}"
